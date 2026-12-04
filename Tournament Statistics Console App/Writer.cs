@@ -12,7 +12,12 @@ namespace Tournament_Statistics_Console_App
 
         public void WriteReport(List<string> rawContents, string outputFile)
         {
-            using (var writer = new StreamWriter(outputFile))
+            string directory = Path.Combine(AppContext.BaseDirectory, "Output");
+            Directory.CreateDirectory(directory);
+
+            string path = Path.Combine(directory, outputFile);
+
+            using (var writer = new StreamWriter(path))
             {
                 if (rawContents is null)
                 {

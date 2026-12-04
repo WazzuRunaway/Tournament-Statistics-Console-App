@@ -37,9 +37,14 @@ namespace Tournament_Statistics_Console_App
         public void ReadCSVs()
         {
             string[] lines;
+            string playersPath = Path.Combine(
+                AppContext.BaseDirectory, "Data", "players.csv");
+
+            string matchesPath = Path.Combine(
+                AppContext.BaseDirectory, "Data", "matches.csv");
             try
             {
-                lines = File.ReadAllLines("players.csv");
+                lines = File.ReadAllLines(playersPath);
                 ParsePlayersLines(lines.Skip(1).ToArray());
             } catch (Exception e)
             {
@@ -48,7 +53,7 @@ namespace Tournament_Statistics_Console_App
 
             try
             {
-                lines = File.ReadAllLines("matches.csv");
+                lines = File.ReadAllLines(matchesPath);
                 ParseMatchesLines(lines.Skip(1).ToArray());
             } catch (Exception e)
             {

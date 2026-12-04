@@ -11,7 +11,15 @@ namespace Tournament_Statistics_Console_App
         static StreamWriter logWirter;
         static Logger()
         {
-            logWirter = new StreamWriter("logs.txt", append: false) { AutoFlush = true };
+            string directory = Path.Combine(AppContext.BaseDirectory, "Output");
+            Directory.CreateDirectory(directory);
+
+            string path = Path.Combine(directory, "logs.txt");
+
+            logWirter = new StreamWriter(path, append: false)
+            { 
+                AutoFlush = false 
+            };
             Console.SetOut(logWirter);
         }
         public static void WriteLine(string line)
