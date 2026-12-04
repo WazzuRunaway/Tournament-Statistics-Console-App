@@ -123,6 +123,9 @@ namespace Tournament_Statistics_Console_App
 
         public List<string> GetRawLeaderboard(DateTimeOffset? left = null, DateTimeOffset? right = null)
         {
+            if (left is not null && right is not null && left >= right)
+                return new List<string> { "ERROR: right boundary must be strictly greater than the left one!" };
+
             string header = "Id,Name,Played,Wins,Losses,Draws,Points,ScoreFor,ScoreAgainst,ScoreDifference";
 
             var result = _players.Select(p => new
@@ -196,7 +199,7 @@ namespace Tournament_Statistics_Console_App
                 Logger.WriteLine($"Error on player {Id} history occured:");
                 Logger.WriteLine(e.Message);
                 Logger.WriteLine();
-                return null;
+                return new List<string> { $"Player {Id} not found"};
             }
         }
 
@@ -222,13 +225,16 @@ namespace Tournament_Statistics_Console_App
             string result =
                 $"Total players: {pointSums.Count}\n" +
                 $"Total points: {total}\n" +
-                $"Avg. points: {(double) total / pointSums.Count}";
+                $"Avg. points: { ((pointSums.Count > 0) ? ((double) total / pointSums.Count) : 0)}";
 
             return new List<string> { exactCode, result};   
         }
 
         public List<string> GetRawMostActivePlayers(int count)
         {
+            if (count <= 0)
+                return new List<string> { "ERROR: players count must be positive!" };
+
             string header = "PlayerID,Name,Matches";
 
             var result = _players.Select(p => new

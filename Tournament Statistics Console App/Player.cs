@@ -49,11 +49,11 @@ namespace Tournament_Statistics_Console_App
 
             private set
             {
-                string newValue = value.Trim().ToUpper();
+                string newValue = value.Trim().ToUpperInvariant();
 
                 if (Regex.IsMatch(newValue, @"^([A-Z]){2}$"))
                     _country = newValue;
-                else 
+                else
                     throw new ArgumentException("Country code must be a 2-letter uppercase string.");
             }
         } 

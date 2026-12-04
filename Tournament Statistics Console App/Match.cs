@@ -99,7 +99,7 @@ namespace Tournament_Statistics_Console_App
 
         public MatchOutcome GetOutcome(Player player)
         {
-            if (Player1.Score == Player2.Score)
+            if (Player1.Score == Player2.Score && (player.ID == Player1.ID || player.ID == Player2.ID))
                 return MatchOutcome.Tie;
 
             else if (player.ID == Player2.ID)
