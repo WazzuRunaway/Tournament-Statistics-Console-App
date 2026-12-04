@@ -1,4 +1,4 @@
-\# Tournament Statistics Console App
+# Tournament Statistics Console App
 
 
 
@@ -10,37 +10,37 @@ Built as assignment A04 while studying collections, strings, dates, and LINQ.
 
 
 
-\## Features
+## Features
 
 
 
-\- Player validation and normalization.
+- Player validation and normalization.
 
-\- Match validation against registered players.
+- Match validation against registered players.
 
-\- Exact and conflicting duplicate detection.
+- Exact and conflicting duplicate detection.
 
-\- Overall and date-filtered leaderboards.
+- Overall and date-filtered leaderboards.
 
-\- Individual player histories.
+- Individual player histories.
 
-\- Country statistics.
+- Country statistics.
 
-\- Most-active player rankings.
+- Most-active player rankings.
 
-\- Import statistics and diagnostic logging.
-
-
-
-\## Requirements
+- Import statistics and diagnostic logging.
 
 
 
-\- .NET 9 SDK.
+## Requirements
 
 
 
-\## Build and Run
+- .NET 9 SDK.
+
+
+
+## Build and Run
 
 
 
@@ -62,7 +62,7 @@ The sample inputs are stored in `Data/`. The current project configuration expec
 
 
 
-\### Windows PowerShell
+### Windows PowerShell
 
 
 
@@ -84,7 +84,7 @@ dotnet run -c Release
 
 
 
-\### Linux or macOS
+### Linux or macOS
 
 
 
@@ -114,7 +114,7 @@ The program runs predefined report requests from `Program.cs`; it does not have 
 
 
 
-\## Input Format
+## Input Format
 
 
 
@@ -122,7 +122,7 @@ Both files use UTF-8 text, comma separators, and a header row.
 
 
 
-\### Players
+### Players
 
 
 
@@ -148,7 +148,7 @@ Different players may share the same name.
 
 
 
-\### Matches
+### Matches
 
 
 
@@ -166,13 +166,13 @@ Matches require:
 
 
 
-\- A positive match ID.
+- A positive match ID.
 
-\- Two different registered players.
+- Two different registered players.
 
-\- Non-negative integer scores.
+- Non-negative integer scores.
 
-\- A timestamp matching `yyyy-MM-dd'T'HH:mm:sszzz`.
+- A timestamp matching `yyyy-MM-dd'T'HH:mm:sszzz`.
 
 
 
@@ -184,7 +184,7 @@ The bundled sample data deliberately includes invalid records and duplicates.
 
 
 
-\## Duplicate Handling
+## Duplicate Handling
 
 
 
@@ -192,21 +192,21 @@ The first valid occurrence of a match ID is accepted.
 
 
 
-\- An identical later occurrence is an exact duplicate.
+- An identical later occurrence is an exact duplicate.
 
-\- A later occurrence with different contents is a conflicting duplicate.
+- A later occurrence with different contents is a conflicting duplicate.
 
-\- Both kinds are excluded from report calculations.
+- Both kinds are excluded from report calculations.
 
-\- Invalid occurrences do not reserve their IDs.
+- Invalid occurrences do not reserve their IDs.
 
-\- Timestamps representing the same instant are treated as equal.
+- Timestamps representing the same instant are treated as equal.
 
-\- Swapping player order changes the match contents.
+- Swapping player order changes the match contents.
 
 
 
-\## Scoring and Ranking
+## Scoring and Ranking
 
 
 
@@ -230,15 +230,15 @@ Leaderboards are ordered by:
 
 
 
-1\. Points descending.
+1. Points descending.
 
-2\. Score difference descending.
+2. Score difference descending.
 
-3\. Score for descending.
+3. Score for descending.
 
-4\. Name ascending, using ordinal case-insensitive comparison.
+4. Name ascending, using ordinal case-insensitive comparison.
 
-5\. Player ID ascending.
+5. Player ID ascending.
 
 
 
@@ -250,7 +250,7 @@ Period reports include the start instant and exclude the end instant. Timestamps
 
 
 
-\## Generated Files
+## Generated Files
 
 
 
@@ -298,19 +298,19 @@ Generated files are overwritten on subsequent runs. Diagnostic console output is
 
 
 
-\## Implementation
+## Implementation
 
 
 
-\- `Player` validates player data and maintains a static ID lookup.
+- `Player` validates player data and maintains a static ID lookup.
 
-\- `Match` represents match data as a record and maintains match lookup and import counters.
+- `Match` represents match data as a record and maintains match lookup and import counters.
 
-\- `Archive` imports data and calculates reports.
+- `Archive` imports data and calculates reports.
 
-\- `Writer` saves formatted report lines.
+- `Writer` saves formatted report lines.
 
-\- `Logger` writes timestamped diagnostics.
+- `Logger` writes timestamped diagnostics.
 
 
 
@@ -322,19 +322,19 @@ LINQ queries filter, project, aggregate, and sort the data. Calls to `ToList()` 
 
 
 
-\## Current Limitations
+## Current Limitations
 
 
 
-\- CSV parsing uses `Split(',')`; quoted fields containing commas or newlines are not supported.
+- CSV parsing uses `Split(',')`; quoted fields containing commas or newlines are not supported.
 
-\- CSV output does not escape special characters in names.
+- CSV output does not escape special characters in names.
 
-\- Player and match registries are static and are intended for one import per process.
+- Player and match registries are static and are intended for one import per process.
 
-\- Report requests are configured in code.
+- Report requests are configured in code.
 
-\- Some empty-result and invalid-argument cases still need improvement.
+- Some empty-result and invalid-argument cases still need improvement.
 
-\- The project contains sample data and manual verification examples, but no automated test suite.
+- The project contains sample data and manual verification examples, but no automated test suite.
 
