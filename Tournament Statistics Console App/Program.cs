@@ -6,7 +6,7 @@ namespace Tournament_Statistics_Console_App
     {
         static void Main(string[] args)
         {
-            Archive archive = new Archive();
+            Archive archive = Archive.Instance;
 
             Writer writer = new Writer();
 
@@ -26,6 +26,9 @@ namespace Tournament_Statistics_Console_App
             writer.WriteReport(archive.GetRawMostActivePlayers(3), "Active3.csv");
 
             writer.WriteReport(archive.GetRawImportStatistics(), "ImportStats.txt");
+
+            Logger.Close();
         }
     }
 }
+    

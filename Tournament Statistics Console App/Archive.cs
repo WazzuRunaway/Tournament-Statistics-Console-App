@@ -28,7 +28,7 @@ namespace Tournament_Statistics_Console_App
             }
         }
 
-        public Archive()
+        private Archive()
         {
             _players = new List<Player>();
             _matches = new List<Match>();
@@ -232,10 +232,14 @@ namespace Tournament_Statistics_Console_App
 
         public List<string> GetRawMostActivePlayers(int count)
         {
-            if (count <= 0)
+            if (count < 0)
                 return new List<string> { "ERROR: players count must be positive!" };
 
+
             string header = "PlayerID,Name,Matches";
+
+            if (count == 0)
+                return new List<string> { header };
 
             var result = _players.Select(p => new
             {

@@ -9,6 +9,8 @@ namespace Tournament_Statistics_Console_App
     internal class Logger
     {
         static StreamWriter logWirter;
+        private static readonly TextWriter originalOutput = Console.Out;
+
         static Logger()
         {
             string directory = Path.Combine(AppContext.BaseDirectory, "Output");
@@ -18,9 +20,14 @@ namespace Tournament_Statistics_Console_App
 
             logWirter = new StreamWriter(path, append: false)
             { 
-                AutoFlush = false 
+                AutoFlush = true 
             };
             Console.SetOut(logWirter);
+        }
+        public static void Close()
+        {
+            Console.SetOut(originalOutput);
+            logWirter.Dispose();
         }
         public static void WriteLine(string line)
         {
