@@ -1,0 +1,11 @@
+Id,Name,CountryCode
+1, Alex , ru 
+2,Boris,RU
+3,Alex,cn
+4,Daria, CN 
+5,Eva,de
+6,Farid,DE
+2,Duplicate Boris,RU
+7,   ,RU
+8,Helen,   
+0,Invalid ID,US
