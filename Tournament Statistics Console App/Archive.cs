@@ -126,7 +126,7 @@ namespace Tournament_Statistics_Console_App
             if (left is not null && right is not null && left >= right)
                 return new List<string> { "ERROR: right boundary must be strictly greater than the left one!" };
 
-            string header = "Id,Name,Played,Wins,Losses,Draws,Points,ScoreFor,ScoreAgainst,ScoreDifference";
+            string header = "Position,Id,Name,Played,Wins,Losses,Draws,Points,ScoreFor,ScoreAgainst,ScoreDifference";
 
             var result = _players.Select(p => new
             {
@@ -151,6 +151,13 @@ namespace Tournament_Statistics_Console_App
             .ThenByDescending(n => n.ScoreFor).ThenBy(n => n.Name, StringComparer.OrdinalIgnoreCase).ThenBy(n => n.ID)
             .Select(n => $"{n.ID},{n.Name},{n.MatchesPlayed},{n.Wins},{n.Losses},{n.Draws},{3 * n.Wins + n.Draws},{n.ScoreFor},{n.ScoreAgainst},{n.ScoreFor - n.ScoreAgainst}")
             .ToList();
+
+
+            for (int i = 0; i < result.Count; i++)
+            {
+                result[i] = $"{i + 1}," + result[i];
+            }
+
 
             result.Insert(0, header);
 
@@ -246,6 +253,7 @@ namespace Tournament_Statistics_Console_App
                 PlayerEntry = p,
                 MatchesCount = _matches.Where(m => m.Player1.ID == p.ID || m.Player2.ID == p.ID).Count()
             })
+            .Where(entry => entry.MatchesCount > 0)
             .OrderByDescending(entry => entry.MatchesCount)
             .ThenBy(entry => entry.PlayerEntry.ID)
             .Take(count)
