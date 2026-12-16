@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Tournament_Statistics_Console_App
 {
-    internal class Logger
+    public class Logger
     {
         static StreamWriter logWirter;
         private static readonly TextWriter originalOutput = Console.Out;

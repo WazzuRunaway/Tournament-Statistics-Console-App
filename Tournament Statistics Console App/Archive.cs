@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace Tournament_Statistics_Console_App
 {
-    internal class Archive
+    public class Archive
     {
         private List<Player> _players;
         private List<Match> _matches;
@@ -36,12 +36,13 @@ namespace Tournament_Statistics_Console_App
 
         public void ReadCSVs()
         {
-            string[] lines;
-            string playersPath = Path.Combine(
-                AppContext.BaseDirectory, "Data", "players.csv");
+            ReadCSVs(Path.Combine(AppContext.BaseDirectory, "Data", "players.csv"), 
+                Path.Combine(AppContext.BaseDirectory, "Data", "matches.csv"));
+        }
 
-            string matchesPath = Path.Combine(
-                AppContext.BaseDirectory, "Data", "matches.csv");
+        public void ReadCSVs(string playersPath, string matchesPath)
+        {
+            string[] lines;
             try
             {
                 lines = File.ReadAllLines(playersPath);
@@ -63,6 +64,8 @@ namespace Tournament_Statistics_Console_App
 
         private void ParsePlayersLines(string[] lines)
         {
+            _players.Clear();
+
             for (int i = 0; i < lines.Length; i++)
             {
                 string[] fields = lines[i].Split(',');
@@ -82,6 +85,8 @@ namespace Tournament_Statistics_Console_App
 
         private void ParseMatchesLines(string[] lines)
         {
+            _matches.Clear();
+
             for (int i = 0; i < lines.Length; i++)
             {
                 string[] fileds = lines[i].Split(",");

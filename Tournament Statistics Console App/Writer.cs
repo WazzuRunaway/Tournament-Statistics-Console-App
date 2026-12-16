@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Tournament_Statistics_Console_App
 {
-    internal class Writer
+    public class Writer
     {
         public Writer() {}
 
@@ -21,7 +21,7 @@ namespace Tournament_Statistics_Console_App
             {
                 if (rawContents is null)
                 {
-                    writer.WriteLine("Error occured during data processing. Check console logs.");
+                    writer.WriteLine("Error occured during data processing. Check the console logs.");
                     return;
                 }
 

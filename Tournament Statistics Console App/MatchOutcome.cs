@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Tournament_Statistics_Console_App
 {
-    internal enum MatchOutcome
+    public enum MatchOutcome
     {
         ERROR,
         Win,

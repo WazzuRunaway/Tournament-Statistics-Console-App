@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Tournament_Statistics_Console_App
 {
-    internal record Match
+    public record Match
     {
         private static Dictionary<uint, Match> _matches = new Dictionary<uint, Match>();
         public static uint AcceptedMatches => (uint) _matches.Count;

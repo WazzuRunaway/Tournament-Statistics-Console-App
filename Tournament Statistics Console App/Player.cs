@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Tournament_Statistics_Console_App
 {
-    internal record Player 
+    public record Player 
     {
         private static Dictionary<uint, Player> _players = new Dictionary<uint, Player>();
 
