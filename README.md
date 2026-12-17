@@ -17,7 +17,7 @@ Built as assignment A04 while studying collections, strings, dates, and LINQ.
 
 ## Requirements
 
-* .NET 9 SDK.
+* .NET 11 SDK.
 
 ## Build and Run
 
@@ -37,6 +37,18 @@ The sample inputs are stored in `Data/` and automatically copied into the applic
 Paths are resolved relative to the compiled application's directory using `AppContext.BaseDirectory`.
 
 The program runs predefined report requests from `Program.cs`; it does not have an interactive menu.
+
+## Run Tests
+
+From the repository root:
+
+```bash
+dotnet test
+```
+
+The xUnit integration tests create temporary CSV files and run the real
+importer and leaderboard calculation. They verify the final ranking and
+confirm that an exact duplicate match does not count twice.
 
 ## Input Format
 
@@ -111,7 +123,7 @@ Period reports include the start instant and exclude the end instant. Timestamps
 |File|Contents|
 |-|-|
 |`results.csv`|Overall leaderboard|
-|`bounded\_results.csv`|Period leaderboard|
+|`bounded_results.csv`|Period leaderboard|
 |`player1.txt`|History for an active player|
 |`player6.txt`|History for an inactive player|
 |`player999.txt`|Report for an unknown player|
@@ -154,8 +166,7 @@ LINQ queries filter, project, aggregate, and sort the data. Calls to `ToList()` 
 
 * CSV parsing uses `Split(',')`; quoted fields containing commas or newlines are not supported.
 * CSV output does not escape special characters in names.
-* Player and match registries are static and are intended for one import per process.
+* Player and match registries are shared across imports and reset when their respective CSV files are parsed. Imports should run sequentially.
 * Report requests are configured in code.
 * Some empty-result and invalid-argument cases still need improvement.
-* The project contains sample data and manual verification examples, but no automated test suite.
 
