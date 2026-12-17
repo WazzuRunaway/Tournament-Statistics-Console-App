@@ -9,7 +9,6 @@ namespace Tournament_Statistics_Console_App
     public class Logger
     {
         static StreamWriter logWirter;
-        private static readonly TextWriter originalOutput = Console.Out;
 
         static Logger()
         {
@@ -22,16 +21,14 @@ namespace Tournament_Statistics_Console_App
             { 
                 AutoFlush = true 
             };
-            Console.SetOut(logWirter);
         }
         public static void Close()
         {
-            Console.SetOut(originalOutput);
             logWirter.Dispose();
         }
         public static void WriteLine(string line)
         {
-            Console.WriteLine($"[{DateTime.Now}] {line}");
+            logWirter.WriteLine($"[{DateTime.Now}] {line}");
         }
 
         public static void WriteLine()
