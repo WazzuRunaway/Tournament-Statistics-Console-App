@@ -12,6 +12,10 @@ namespace Tournament_Statistics_Console_App
     {
         private static Dictionary<uint, Player> _players = new Dictionary<uint, Player>();
 
+        public static void Clear() {
+            _players.Clear();
+        }
+
         public static Player GetById(uint playerID)
         {
             if (DoesExist(playerID))

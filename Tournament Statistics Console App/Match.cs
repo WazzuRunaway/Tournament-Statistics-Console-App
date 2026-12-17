@@ -18,6 +18,12 @@ namespace Tournament_Statistics_Console_App
 
         public static uint ExactDuplicates { get; private set; }
         public static uint ConflictingDuplicates { get; private set; }
+
+        public static void Clear()
+        {
+            _matches.Clear();
+            RejectedMatches = ExactDuplicates = ConflictingDuplicates = 0;
+        }
         public static Match GetById(uint MatchID)
         {
             if (DoesExist(MatchID))

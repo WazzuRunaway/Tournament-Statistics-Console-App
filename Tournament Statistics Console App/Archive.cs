@@ -65,6 +65,7 @@ namespace Tournament_Statistics_Console_App
         private void ParsePlayersLines(string[] lines)
         {
             _players.Clear();
+            Player.Clear();
 
             for (int i = 0; i < lines.Length; i++)
             {
@@ -86,6 +87,7 @@ namespace Tournament_Statistics_Console_App
         private void ParseMatchesLines(string[] lines)
         {
             _matches.Clear();
+            Match.Clear();
 
             for (int i = 0; i < lines.Length; i++)
             {
